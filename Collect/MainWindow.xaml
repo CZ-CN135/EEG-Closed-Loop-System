@@ -1,0 +1,48 @@
+﻿<Window  x:Class="Collect.MainWindow"
+        xmlns="http://schemas.microsoft.com/winfx/2006/xaml/presentation"
+        xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
+        xmlns:d="http://schemas.microsoft.com/expression/blend/2008"
+        xmlns:mc="http://schemas.openxmlformats.org/markup-compatibility/2006"
+        xmlns:local="clr-namespace:Collect"
+        xmlns:s="http://schemas.abtsoftware.co.uk/scichart"
+        xmlns:pages="clr-namespace:Collect.View"
+        mc:Ignorable="d"
+        Title="脑检测-脑刺激开闭环系统" Height="450" Width="800"  Closed="Window_Closed"    >
+    <Grid>
+        <Grid.RowDefinitions>
+            <RowDefinition Height="auto"/>
+            <RowDefinition Height="*"/>
+        </Grid.RowDefinitions>
+        <TextBlock Grid.Row="0" Text="脑检测-脑刺激开闭环系统" VerticalAlignment="Center" FontSize="20" Background="LightBlue"/>
+        <Grid Grid.Row="1">
+            <Grid.ColumnDefinitions>
+                <ColumnDefinition Width="auto"/>
+                <ColumnDefinition Width="auto"/>
+                <ColumnDefinition Width="*" />
+            </Grid.ColumnDefinitions>
+
+            <ListBox SelectionMode="Extended" x:Name="listbox" SelectionChanged="ListBox_SelectionChanged" >
+             
+                <ListBoxItem Content="脑电记录" Tag="EEG" />
+                <ListBoxItem Content="闭环脑刺激" Tag="Closed_Loop" />
+            </ListBox>
+            <!--<Grid Grid.Column="1" DockPanel.Dock="Right">
+                <Grid.ColumnDefinitions>
+                    <ColumnDefinition Width="*"/>
+                    <ColumnDefinition Width="*"/>
+                </Grid.ColumnDefinitions>-->
+
+
+                <!--<Frame x:Name="frame" Grid.ColumnSpan="2" NavigationUIVisibility="Hidden"/>
+                <Frame x:Name="FiberFrame" Grid.Column="0" NavigationUIVisibility="Hidden"/>
+                <Frame x:Name="EegFrame" Grid.Column="1" NavigationUIVisibility="Hidden"/>-->
+           
+            <!--</Grid>-->
+            <GridSplitter Grid.Column="1" Width="4"  HorizontalAlignment="Center" ShowsPreview="True" />
+            <ScrollViewer Grid.Column="2" HorizontalScrollBarVisibility="Auto"  VerticalScrollBarVisibility="Auto">
+                <Frame x:Name="contentControl" Grid.Column="1" NavigationUIVisibility="Hidden"/>
+            </ScrollViewer>
+        </Grid>
+
+    </Grid>
+</Window>

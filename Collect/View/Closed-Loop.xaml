@@ -1,0 +1,88 @@
+﻿<Page x:Class="Collect.View.Closed_Loop"
+      xmlns="http://schemas.microsoft.com/winfx/2006/xaml/presentation"
+      xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
+      xmlns:Sco="clr-namespace:ScottPlot.WPF;assembly=ScottPlot.WPF"
+      xmlns:mc="http://schemas.openxmlformats.org/markup-compatibility/2006" 
+      xmlns:d="http://schemas.microsoft.com/expression/blend/2008" 
+      xmlns:tool="http://schemas.xceed.com/wpf/xaml/toolkit"
+      xmlns:local="clr-namespace:Collect.View"
+      mc:Ignorable="d" 
+      d:DesignHeight="300" d:DesignWidth="600"
+      Loaded="Page_Loaded" Title="Closed_Loop">
+
+    <Grid>
+        <Grid.RowDefinitions>
+            <RowDefinition Height="auto"/>
+            <RowDefinition/>
+            <RowDefinition Height="auto"/>
+        </Grid.RowDefinitions>
+        <ToolBarPanel Margin="0,0,0,0" Height="24" VerticalAlignment="Top" DockPanel.Dock="Top">
+            <ToolBar>
+                <TextBlock  Text="通道选择"  HorizontalAlignment="Left" VerticalAlignment="Center" />
+                <TextBox HorizontalAlignment="Left" x:Name="textBox1"  VerticalAlignment="Center" Width="50"/>
+                <Button Content="接收信号" Click="button1_Click"  VerticalAlignment="Center" HorizontalAlignment="Left" Width="60" Height="23" Background="LightBlue"/>
+                <TextBlock Text="刺激模式" VerticalAlignment="Center" HorizontalAlignment="Left" />
+                <ComboBox x:Name="comboBox1" VerticalAlignment="Center" Width="100">
+                    <ComboBoxItem Content="theta波峰"/>
+                    <ComboBoxItem Content="theta波谷"/>
+                    <ComboBoxItem Content="gamma波峰"/>
+                    <ComboBoxItem Content="gamma波谷"/>
+                </ComboBox>
+
+                <Button Content="Start" Click="button2_Click" VerticalAlignment="Center" HorizontalAlignment="Left" Width="60" Height="23"/>
+                <Button Content="Stop"  Click="button3_Click" VerticalAlignment="Center" HorizontalAlignment="Left" Width="60" Height="23"/>
+            </ToolBar>
+        </ToolBarPanel>
+        <Grid Grid.Row="1">
+            <Grid.ColumnDefinitions>
+                <ColumnDefinition/>
+                <ColumnDefinition Width="auto"/>
+            </Grid.ColumnDefinitions>
+            <Sco:WpfPlot x:Name="formsPlot1"/>
+            <StackPanel Grid.Column="1">
+                <CheckBox Content="auto" x:Name="checkBox1" HorizontalAlignment="Left" Margin="1,10"/>
+                <Button Content="+"  Click="button4_Click" HorizontalAlignment="Left"  Width="18" Margin="0,10"/>
+                <Button Content="-"  Click="button5_Click" HorizontalAlignment="Left" Width="18"  Margin="0,10"/>
+            </StackPanel>
+        </Grid>
+      
+        <Grid Grid.Row="2">
+            <Grid.ColumnDefinitions>
+                <ColumnDefinition Width="auto"/>
+                <ColumnDefinition/>
+            </Grid.ColumnDefinitions>
+            <GroupBox Header="信息提示">
+                <TextBox x:Name="textBox2"  TextWrapping="Wrap"  Height="100" Width="350"/>
+            </GroupBox>
+            <GroupBox Header="刺激参数" Grid.Column="1">
+                <Grid>
+                    <Grid.RowDefinitions>
+                        <RowDefinition/>
+                        <RowDefinition/>
+                        <RowDefinition/>
+                    </Grid.RowDefinitions>
+                    <Grid.ColumnDefinitions>
+                            <ColumnDefinition/>
+                            <ColumnDefinition/>
+                            <ColumnDefinition/>
+                            <ColumnDefinition/>
+                    </Grid.ColumnDefinitions>
+                     <TextBlock Text="刺激周期(s)" VerticalAlignment="Center" HorizontalAlignment="Center"/>
+                    <TextBox x:Name="textBox3" Grid.Column="1" Margin="10,5" />
+                    
+                     <TextBlock Text="总刺激时长(s)"  Grid.Column="2" VerticalAlignment="Center" HorizontalAlignment="Center"/>
+                    <TextBox Grid.Column="3" x:Name="textBox5"  Margin="10,5"/>
+                    
+                     <TextBlock Text="检测刺激时长(s)" Grid.Row="1"  VerticalAlignment="Center" HorizontalAlignment="Center"/>
+                    <TextBox Grid.Row="1" x:Name="textBox4" Grid.Column="1" Margin="10,5"/>
+                    
+                     <TextBlock Text="单次刺激数量" Grid.Row="1" Grid.Column="2" VerticalAlignment="Center" HorizontalAlignment="Center"/>
+                    <TextBox Grid.Row="1" x:Name="textBox6" Grid.Column="3" Margin="10,5"/>
+                    
+                    <TextBlock Text="阈值" Grid.Row="2" Grid.Column="0" VerticalAlignment="Center" HorizontalAlignment="Center"/>
+                    <TextBox Grid.Row="2" x:Name="textBox7" Grid.Column="1"  Margin="10,5"/>
+                </Grid>
+            </GroupBox>
+        </Grid>
+    </Grid>
+</Page>

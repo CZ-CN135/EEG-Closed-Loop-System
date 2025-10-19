@@ -1,0 +1,48 @@
+﻿<Page  x:Class="Collect.View.EEG"
+      xmlns="http://schemas.microsoft.com/winfx/2006/xaml/presentation"
+      xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
+      xmlns:mc="http://schemas.openxmlformats.org/markup-compatibility/2006" 
+      xmlns:s="http://schemas.abtsoftware.co.uk/scichart"
+      xmlns:d="http://schemas.microsoft.com/expression/blend/2008" 
+      xmlns:local="clr-namespace:Collect.View"
+      mc:Ignorable="d" 
+      d:DesignHeight="450" d:DesignWidth="800"
+      Title="EEG" >
+
+    <Grid>
+        <ToolBarPanel Margin="0,0,0,0" Height="24" VerticalAlignment="Top"  DockPanel.Dock="Top" >
+            <ToolBar>
+                <TextBlock Height="23" HorizontalAlignment="Left" Text="COM"  VerticalAlignment="Center" />
+                <ComboBox Height="23" HorizontalAlignment="Left" x:Name="comboBox_uav" Width="120" />
+                <Button Content="Scan" Height="23" HorizontalAlignment="Left" Name="btn_scan" VerticalAlignment="Top" Width="75" Click="btn_scan_Click"/>
+                <Button Content="Start" Height="23" HorizontalAlignment="Left" Name="button_install_ecg" Width="92" Click="button_install_ecg_Click"/>
+                <Button Content="Stop" Height="23" HorizontalAlignment="Left" Name="button_uninstall_ecg" Width="92" Click="button_uninstall_ecg_Click" IsEnabled="False"/>
+                <ComboBox Height="23" HorizontalAlignment="Left" x:Name="comboBox_amplitude" Width="120" SelectionChanged="ComboBox_amplitude_SelectionChanged" >
+                    <ComboBoxItem Content="0.1 gain"></ComboBoxItem>
+                    <ComboBoxItem Content="0.5 gain"></ComboBoxItem>
+                    <ComboBoxItem Content="1 gain" IsSelected="True"></ComboBoxItem>
+                    <ComboBoxItem Content="5 gain" ></ComboBoxItem>
+                    <ComboBoxItem Content="10 gain"></ComboBoxItem>
+                    <ComboBoxItem Content="100 gain"></ComboBoxItem>
+                </ComboBox>
+            </ToolBar>
+
+        </ToolBarPanel>
+
+        <s:SciChartSurface x:Name="sciChartSurface" Margin="0,24,0,0">
+            <!--  Create an X Axis  -->
+            <s:SciChartSurface.XAxis>
+                <s:NumericAxis/>
+            </s:SciChartSurface.XAxis>
+
+            <s:SciChartSurface.ChartModifier>
+                <s:ModifierGroup>
+                    <s:RubberBandXyZoomModifier />
+                    <s:ZoomExtentsModifier />
+                </s:ModifierGroup>
+            </s:SciChartSurface.ChartModifier>
+        </s:SciChartSurface>
+       
+    </Grid>
+ 
+</Page>
